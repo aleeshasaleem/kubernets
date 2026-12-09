@@ -9,7 +9,7 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = 'aleesshasaleem/playwright-test-image'
-        KUBECONFIG = 'C:\Users\Aleesha\.kube\config'
+        KUBECONFIG = 'C:\\Users\\Aleesha\\.kube\\config'
     }
 
     triggers {
