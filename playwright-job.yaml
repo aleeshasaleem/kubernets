@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: playwright-test-job
+
+spec:
+  backoffLimit: 0
+
+  template:
+    spec:
+      restartPolicy: Never
+
+      containers:
+        - name: playwright-tests
+
+          image: aleesshasaleem/playwright-test-image:latest
+
+          imagePullPolicy: Always
