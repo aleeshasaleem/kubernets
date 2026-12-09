@@ -10,7 +10,7 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'aleesshasaleem/playwright-test-image'
         KUBECONFIG = 'C:\\Users\\Aleesha\\.kube\\config'
-        PATH_PLUS_DOCKER = 'C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
+        PATH_PLUS_DOCKER = 'C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}'
     }
 
     triggers {
