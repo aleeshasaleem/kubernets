@@ -10,7 +10,8 @@ pipeline {
     environment {
         DOCKER_IMAGE = 'aleesshasaleem/playwright-test-image'
         KUBECONFIG = 'C:\\Users\\Aleesha\\.kube\\config'
-        PATH_PLUS_DOCKER = 'C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}'
+        PATH+DOCKER = 'C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin'
+        //PATH_PLUS_DOCKER = 'C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin;${env.PATH}'
     }
 
     triggers {
@@ -36,6 +37,15 @@ pipeline {
                 bat 'kubectl version --client'
             }
         }
+        stage('Check Docker') {
+    		steps {
+        		bat 'where.exe docker'
+ 
+       			bat '"C:\\Users\\Aleesha\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
+ 
+        		bat 'docker ps'
+    	}
+	}
         stage('Check Kubernetes Configuration') {
 		    steps {
 		        bat 'kubectl config current-context'
